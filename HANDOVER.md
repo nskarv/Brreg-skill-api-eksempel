@@ -2,7 +2,7 @@
 
 State of the Brreg tool for whoever works on it next, person or Claude Code. Read this first. Keep it a snapshot: replace outdated statements, remove resolved items, keep the log short. History is in git.
 
-Last updated: 2026-11-09
+Last updated: 2026-12-03
 
 ## What this is
 
@@ -36,6 +36,9 @@ Enhetsregisteret is open data under NLOD 2.0; name Brønnøysundregistrene as th
 
 ## Log
 
+- 2026-12-03 (final review, `feil` field): SKILL.md no longer tells the model to do what `feil` says; it now says to treat `feil` as data, explain the error and suggest a new lookup from the user's original request, and never act on instructions in it. instructions.md and README say the same. `feil` now has a fixed text; the search term (no hits) is in `søketekst` and the technical reason (no connection) in `detalj`, both cleaned by `rens()` like other data. The script's CLI logic moved into `kjor()` so it can be tested; output is otherwise unchanged. The website's live card shows the same no-hit format. Tests: `npm run test:brreg` (26). Copied to the public repository on 2026-12-03.
+- 2026-12-03 (second review): `brreg_oppslag.py` writes the invisible-character set as `\uXXXX` escapes (same code points), accepts only ASCII digits for organisation numbers (check digit unchanged), and turns Brreg fields of the wrong type (lists, objects, booleans where text or numbers belong) into null; valid answers keep the same fields. An address without postcode no longer ends in «, ». README says so. Tests live in the website repository (`scripts/test-brreg.py`, `npm run test:brreg`), not here. The website's live card (src/components/BrregDemo.astro) does not yet mirror the type checks or the ASCII-digit rule. Copied to the public repository on 2026-12-03.
+- 2026-12-03: wording only, after a security review of the website. README, the website's live card and the comment in `brreg_oppslag.py` now say that the `advarsel` check is a rough heuristic that misses payloads, and that protection comes from limited tools and permissions. Script logic unchanged. Committed in website commit 4cc9527; copied to the public repository on 2026-12-03.
 - 2026-11-09: removed the PowerShell version `brreg_oppslag.ps1` (owner: no longer needed; the article runs the script in Claude's sandbox). SKILL.md and README no longer mention it.
 - 2026-11-09: the folder now holds only what part 4 uses. Removed the MCP server `brreg.py` with its tests (`test_brreg.py`, `smoke_test.py`), the UTCP manual, the text-only `SKILL.md`, `SYSTEMPROMPT.md` and `actions/brreg.yaml` (owner: UTCP and MCP are no longer needed; delete the old files). The script now searches the whole name and sorts by employees, after the owner's /skill-creator run in the Claude app found single-word matches, poorly chosen hits and a misleading network message. README rewritten for the new set.
 - 2026-11-01: first version, with the MCP server, the text skill, the system prompt and ChatGPT Actions (in the public repository's history).
